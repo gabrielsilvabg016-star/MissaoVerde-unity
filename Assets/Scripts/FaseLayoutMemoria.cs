@@ -246,6 +246,49 @@ namespace Ludus.SDK.Framework
             }
         }
 
+        protected virtual List<int> PopularObjetos(){
+            //buscar os sprites, abrindo de forma embaralhada seu conteudo na cena
+            List<int> indiceSelecionado = new List<int>();
+
+            for(int i = 0; imgsObjeto.Count > i; i++){
+                int selecionado = this.IndiceNovo(indiceSelecionado);
+                imgsObjeto[i].sprite = spritesObjeto[selecionado];
+
+                if(usarDimensoesImagens)
+                {
+                    imgsObjeto[i].rectTransform.sizeDelta = new Vector2(spritesObjeto[selecionado].rect.width, spritesObjeto[selecionado].rect.height);
+                }
+
+                if(this.temLegendaObjeto)
+                {
+                    try{
+                        imgsObjeto[i].GetComponent<BaseInteracao>().legenda = this.textos[selecionado];
+                    } catch (System.Exception ex)
+                    {
+                        Debug.LogError("[+LUDUS] Erro ao atribuir a legenda no �ndice: " + i.ToString()
+                            + " . Verifice se o arquivo de texto est� corretamente formatado e com o n�mero de palavras condizente com as imagens correspondentes(se tem 10 imagens s�o necess�rios 10 textos).");
+                    }
+                }
+
+                if(substituirObjetoAoParear){
+                    imgsObjetoPareado[i].sprite = spritesObjetoPareado[selecionado];
+                }
+                if(audiosObjeto != null){
+                    if(audiosObjeto.Count > 0){
+                        try{
+                            audioSourceObjetos[i].GetComponent<AudioSource>().clip = audiosObjeto[selecionado];
+
+                        } catch (System.Exception ex) {
+                            Debug.LogError("[+LUDUS] erro ao carregar o �udio correspondente ao sprite. Verifique os arquivos na pasta(quantidade e nome, sugerece que os audios sejam dispostos com o _n�mero correto. Por exemplo audio_0, audio_1,...)");
+                            Debug.LogException(ex);
+                        }
+                    }
+                }
+            }
+
+            return this.EmbaralharLista(indiceSelecionado);
+        }
+
         //m�todo para retirar da lista de filhos do Painel o compontente que
         //pertence ao pr�prio objeto
         protected virtual List<Image> RetirarImagem(GameObject painel, List<Image> imgs)
@@ -293,7 +336,16 @@ namespace Ludus.SDK.Framework
             return novoindice;
         }
 
-        protected virtual List
+        protected virtual List<T> EmbaralharLista<T>(List<T> lista){
+            var rnd = new System.Random();
+
+            var query = from i in lista
+                        let r = rnd.Next()
+                        orderby r
+                        select i;
+
+            return query.ToList();
+        }
 
         private List<AudioClip> ordenarAudio(List<AudioClip> audiosObjeto)
         {
