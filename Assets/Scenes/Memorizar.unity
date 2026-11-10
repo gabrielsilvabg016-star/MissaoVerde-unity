@@ -833,9 +833,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 1065466191}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 989a3a15dca3cf0428c99724cff9b5ea, type: 3}
+  m_Script: {fileID: 11500000, guid: 2f58e37322f9e8e4db62e35180abe83e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FaseLayoutMemoria
+  m_EditorClassIdentifier: Assembly-CSharp::Ludus.SDK.Framework.FaseLayoutFixo
+  formaDeInteracao: 0
+  botaoTrocaCena: {fileID: 0}
+  fasesDisponiveis: 0
+  cenaFinal: 
+  niveis: []
+  conteudoauxiliar: 0
+  substituirObjetoAoParear: 0
+  sombraauxiliar: 2
+  usarDimensoesImagens: 0
+  objetoLargura: 100
+  objetoAltura: 100
+  sombraLargura: 100
+  sombraAltura: 100
+  sombraAuxiliarLargura: 100
+  sombraAuxiliarAltura: 100
+  trocarImagemSombraAoClicar: 1
+  monitorarCena: 0
+  dividirSprite: 0
+  itensPorParte: 0
 --- !u!1 &1954938325
 GameObject:
   m_ObjectHideFlags: 0
